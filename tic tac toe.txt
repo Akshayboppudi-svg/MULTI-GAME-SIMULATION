@@ -1,0 +1,141 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class TicTacToe {
+    private static char[][] board = new char[3][3];
+    private static char currentPlayer = 'X'; // Human starts first
+    private static Random r = new Random();
+
+     // initializes the board
+    public static void initializeBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                board[i][j] = ' ';// ' ' because array takes char values
+            }
+        }
+    }
+
+    // Printing the board
+    public static void printBoard() {
+        System.out.println();
+        for (int i = 0; i < 3; i++) {
+            System.out.printf(" %c | %c | %c \n", board[i][0], board[i][1], board[i][2]);
+            // %c because it prints char values, where the rows are same
+         if (i < 2) System.out.println("---|---|---");
+        }
+        System.out.println();
+    }
+
+    // Checking the win condition
+    public static boolean checkWin() {
+        // Rows
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == currentPlayer &&
+                board[i][1] == currentPlayer &&
+                board[i][2] == currentPlayer) {
+                return true;
+            }
+        }
+
+        // Columns
+        for (int i = 0; i < 3; i++) {
+            if (board[0][i] == currentPlayer &&
+                board[1][i] == currentPlayer &&
+                board[2][i] == currentPlayer) {
+                return true;
+            }
+        }
+
+        // Diagonals
+        if (board[0][0] == currentPlayer &&
+            board[1][1] == currentPlayer &&
+            board[2][2] == currentPlayer) {
+            return true;
+        }
+        if (board[0][2] == currentPlayer &&
+            board[1][1] == currentPlayer &&
+            board[2][0] == currentPlayer) {
+            return true;
+        }
+
+        return false;
+    }
+
+    // Check draw condition
+    public static boolean checkDraw() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == ' ') {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    // usage of random variable
+    public static void computerMove() {
+        int row, col;
+        do {
+            row = r.nextInt(3);
+            col = r.nextInt(3);
+        } while (board[row][col] != ' ');
+
+        board[row][col] = currentPlayer;
+        System.out.printf("Computer placed %c at (%d, %d)\n", currentPlayer, row, col);
+    }
+
+    // Switch player, switch player means: the next chance goes to the player or and then the computer
+    public static void switchPlayer() {
+        currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+    }
+
+    // Main game loop
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        initializeBoard();
+
+        while (true) {
+            printBoard();
+
+            if (currentPlayer == 'X') {
+                // Human move
+                System.out.printf("Player %c, enter row and column (0-2): ", currentPlayer);
+                int row = scanner.nextInt();
+if(row==99) return;
+                int col = scanner.nextInt();
+if(col==99) return;
+
+                
+                if (row < 0 || row > 2 || col < 0 || col > 2 || board[row][col] != ' ') {
+                    System.out.println("Invalid move! Try again.");
+                    continue;
+                }
+
+                board[row][col] = currentPlayer;
+            } else {
+               
+                computerMove();
+            }
+
+            // Checking the win condition
+            if (checkWin()) {
+                printBoard();
+                System.out.printf("Player %c wins!\n", currentPlayer);
+                break;
+            }
+
+            // Checking the draw condition
+            if (checkDraw()) {
+                printBoard();
+                System.out.println("It's a draw!");
+                break;
+            }
+
+          
+            switchPlayer();
+        }
+
+        scanner.close();
+    }
+}
